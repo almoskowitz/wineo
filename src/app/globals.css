@@ -1,0 +1,95 @@
+/* Dark on purpose: this gets used at a dim restaurant table. */
+:root {
+  color-scheme: dark;
+  --bg: #12211d;
+  --raised: #1a2e28;
+  --line: #34504a;
+  --text: #edf3ef;
+  --muted: #a5bab2;
+  --a: #ffb27a;
+  --b: #8fcdf5;
+  --warn: #ffd76a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 1rem/1.5 "Instrument Sans Variable", system-ui, sans-serif;
+}
+main { max-width: 34rem; margin: 0 auto; padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(6rem + env(safe-area-inset-bottom)); }
+h1 { font-size: 1.9rem; line-height: 1.15; letter-spacing: -0.02em; font-weight: 650; margin: 0 0 0.75rem; text-wrap: balance; }
+h2 { font-size: 0.95rem; font-weight: 600; color: var(--muted); margin: 0 0 0.35rem; }
+h2.section { font-size: 1.3rem; color: var(--text); margin: 2.5rem 0 0.35rem; }
+h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 600; margin: 0; }
+p { margin: 0 0 0.75rem; }
+a { color: inherit; text-underline-offset: 0.2em; }
+.lede, .muted { color: var(--muted); }
+.muted { font-size: 0.925rem; }
+.lede { margin-bottom: 1.25rem; }
+.warn { color: var(--warn); font-weight: 500; font-size: 0.925rem; }
+.note, .alert { background: var(--raised); border-radius: 0.6rem; padding: 0.75rem 1rem; margin: 1rem 0; }
+
+button, input, select { font: inherit; color: inherit; }
+button {
+  display: block; width: 100%; min-height: 3rem; margin: 0.75rem 0 0; padding: 0.6rem 1rem;
+  background: transparent; border: 1px solid var(--line); border-radius: 0.6rem; font-weight: 550; cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+button.inline, button.back { width: auto; min-height: 2.75rem; padding: 0; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 0.2em; font-weight: 500; font-size: 0.925rem; }
+button.back { margin: 0 0 0.5rem; }
+.warn button.inline { display: inline; min-height: 0; margin: 0; padding: 0.5rem 0; color: var(--text); }
+:focus-visible { outline: 3px solid var(--b); outline-offset: 2px; }
+
+label { display: block; font-size: 0.925rem; color: var(--muted); margin-top: 0.75rem; }
+input:not([type="checkbox"]), select {
+  display: block; width: 100%; min-height: 3rem; margin-top: 0.3rem; padding: 0.5rem 0.75rem;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 0.6rem; color: var(--text); font-size: 1rem;
+}
+.check { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin: 0; color: var(--text); font-size: 1.1rem; font-weight: 600; }
+.check input { width: 1.4rem; height: 1.4rem; accent-color: var(--text); }
+.row { display: flex; gap: 0.75rem; align-items: center; }
+.row > * { flex: 1; min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 1rem 0 0; }
+legend { padding: 0; font-weight: 550; }
+
+.person { padding: 0.75rem 1rem 1rem; margin: 0 0 1rem; background: var(--raised); border-radius: 0.8rem; }
+.person-a .check, .who-a { color: var(--a); }
+.person-b .check, .who-b { color: var(--b); }
+
+.menu, .plans, .reasons { list-style: none; margin: 0; padding: 0; }
+.menu li { border-top: 1px solid var(--line); }
+.menu li:last-child { border-bottom: 1px solid var(--line); }
+.line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0; padding: 0.7rem 0; border: 0; text-align: left; border-radius: 0; }
+.line small { display: block; color: var(--muted); font-weight: 400; font-size: 0.875rem; }
+.price { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 550; }
+.edit { padding: 0 0 1rem; }
+
+.pick { background: var(--raised); border-radius: 0.8rem; padding: 1.1rem; margin: 1rem 0; }
+.wine { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.25rem; }
+.wine .price { font-size: 1.2rem; }
+.reasons { margin: 0 0 0.75rem; }
+.reasons li { margin-top: 0.3rem; }
+
+.score { margin: 1rem 0; }
+.score-names { display: flex; justify-content: space-between; font-weight: 500; }
+.track { position: relative; height: 0.3rem; margin: 0.8rem 0.6rem 1rem; background: var(--line); border-radius: 1rem; }
+.gap { position: absolute; top: 0; height: 100%; background: linear-gradient(90deg, var(--a), var(--b)); opacity: 0.55; }
+.gap.flip { background: linear-gradient(90deg, var(--b), var(--a)); }
+.dot { position: absolute; top: 50%; width: 1.15rem; height: 1.15rem; border-radius: 50%; transform: translate(-50%, -50%); border: 3px solid var(--raised); }
+.dot-a { background: var(--a); }
+.dot-b { background: var(--b); }
+
+.plans li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 0.8rem; margin-top: 0.75rem; }
+.plans .chosen { border: 2px solid var(--text); }
+.tag { display: block; font-size: 0.925rem; }
+
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-top: 0.5rem; }
+.scale button { margin: 0; padding: 0; }
+.ends { display: flex; justify-content: space-between; margin: 0.4rem 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.chip { width: auto; min-height: 2.75rem; margin: 0; padding: 0.3rem 0.9rem; border-radius: 2rem; font-weight: 450; font-size: 0.925rem; }
+[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+nav { position: fixed; inset: auto 0 0; display: flex; justify-content: center; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+nav a { flex: 0 1 11rem; padding: 1rem 0.5rem; text-align: center; text-decoration: none; color: var(--muted); font-weight: 550; font-size: 0.95rem; }
+nav a[aria-current] { color: var(--text); box-shadow: inset 0 3px var(--text); }
