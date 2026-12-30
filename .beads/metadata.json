@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "wineo",
+  "project_id": "05753374-b94a-450b-a467-0384b9f9b5c7"
+}
